@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "C:\\Users\\ainam\\.config\\herd\\bin\\php85\\php.exe",
+            "args": [
+                "C:\\Users\\ainam\\Desktop\\DAW\\2n Curs\\Desenvolupament Web Servidor\\Curs Laravel\\project\\artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
