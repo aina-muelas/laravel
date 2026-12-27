@@ -1,11 +1,22 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Models\Idea;
 
 Route::get('/', function () {
-    $ideas = session()->get('ideas', []);
+//    $ideas = session()->get('ideas', []);
 
-//    dd($ideas); // per comprovar/provar si hi ha ideas a l'array
+//    $ideas = DB::table('ideas')->get();
+
+//    $idea = Idea::find(2);
+//    $ideas = Idea::all();
+//    $ideas = Idea::where('state', 'pending')->get();
+    $ideas = Idea::query()
+        ->when(request('state'), function ($query, $state) {
+            $query->where('state', $state);
+        })
+        ->get();
+
 
     return view('ideas', [
         'ideas' => $ideas
@@ -13,19 +24,14 @@ Route::get('/', function () {
 });
 
 Route::post('/ideas', function () {
-//    dd(request()->all()); // per comprovar/veure totes les dades que ha enviat el formulari
-    $idea = request("idea"); // per "recuperar"/agafar la "idea"(string) que ha enviat l'usuari
-//    $idea = \Illuminate\Support\Facades\Request::input('idea'); // una altra opció per agafar l'string
 
-    session()->push('ideas', $idea); // afegeix la idea (string) a l'array "ideas" de la sessió
+    Idea::create([
+        'description' => request("idea"),
+        'state' => 'pending',
+    ]);
 
-    return redirect('/'); // després de guardar-ho redirigeix al home
+    return redirect('/');
 });
-
-
-//Route::post('/ideas', function (Request $request) {
-//    $request->idea;
-//});
 
 // temporal:
 Route::get('/delete-ideas', function () {
