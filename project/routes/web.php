@@ -1,18 +1,13 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-// igual que el següent bloc, però sense valor per defecte.
-/*
-Route::view('/', 'welcome', [
-    'greeting' => 'Hello',
-    'person' => request('person'),
-]);
-*/
+
 Route::get('/', function () {
     return view('welcome', [
-        'greeting' => 'Hello',
-        'person' => request('person', 'World'),
+        'tasks' => [
+            'Go to the market',
+            'Walk the dog',
+            'Watch a video tutorial',
+        ],
     ]);
 });
-//Route::view('/about', 'about');
-//Route::view('/contact', 'contact');
