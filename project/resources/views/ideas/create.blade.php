@@ -6,11 +6,7 @@
             <label for="description" class="block text-sm/6 font-medium text-white">Create New Idea</label>
             <div class="mt-2">
                 <textarea id="description" name="description" rows="3"
-                          class="block w-full rounded-md bg-white/5 px-3 py-2 text-white border border-white/10"></textarea>
-
-                {{--                @if ($errors->has('description'))--}}
-                {{--                    <p class="text-xs text-red-500 mt-1">{{ $errors->first('description') }}</p>--}}
-                {{--                @endif--}}
+                          class="textarea w-full @error('description') textarea-error @enderror"></textarea>
                 <x-forms.error name="description" />
 
             </div>
@@ -19,7 +15,7 @@
 
         <div class="mt-6 flex items-center gap-x-6">
             <button type="submit"
-                    class="rounded-md bg-indigo-500 px-3 py-2 text-sm font-semibold text-white hover:bg-indigo-400">Save
+                    class="btn">Save
             </button>
         </div>
     </form>
