@@ -8,26 +8,30 @@
                 </svg>
             </div>
             <ul
-                tabindex="-1"
+                tabindex="0"
                 class="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow">
-                <li><a>Home</a></li>
-                <li><a>New Idea</a></li>
+                <li><a href="/ideas">Home</a></li>
+                <li><a href="/ideas/create">New Idea</a></li>
+{{--                <li><a href="/admin">Admin</a></li>--}}
+                @can('view-admin')
+                    <li><a href="/admin">Admin</a></li>
+                @endcan
             </ul>
         </div>
-        <a class="btn btn-ghost text-xl">Idea</a>
+        <a class="btn btn-ghost text-xl" href="/ideas">Idea</a>
     </div>
     <div class="navbar-center hidden lg:flex">
         <ul class="menu menu-horizontal px-1">
             <li><a href="/ideas">Home</a></li>
             <li><a href="/ideas/create">New Idea</a></li>
+{{--            <li><a href="/admin">Admin</a></li>--}}
+            @can('view-admin')
+                <li><a href="/admin">Admin</a></li>
+            @endcan
         </ul>
     </div>
 
     <div class="navbar-end space-x-2">
-{{--        @guest--}}
-{{--            <a class="btn btn-primary" href="/register">Register</a>--}}
-{{--            <a class="btn btn-secondary" href="/login">Log In</a>--}}
-{{--        @endguest--}}
         @auth
             <form method="POST" action="/logout">
                 @csrf

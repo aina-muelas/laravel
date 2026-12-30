@@ -30,3 +30,8 @@ Route::middleware('guest')->group(function () {
     Route::get('/login', [SessionController::class, 'create'])->name('login');
     Route::post('/login', [SessionController::class, 'store']);
 });
+
+Route::get('/admin', function () {
+    Gate::authorize('view-admin');
+    return 'Private admin only area';
+})/*->can('view-admin')*/;
