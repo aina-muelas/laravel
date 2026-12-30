@@ -22,19 +22,9 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
-        Gate::define('view-admin', function (User $user) {
-//            return true;
-//            return $user->role === 'admin';
-//            return $user->isAdmin();
-//            return $user->id === 2;
-
-//            if ($user->id === 2) {
-//                return Response::allow();
-//            }
-//            return Response::denyAsNotFound();
-
-            return $user->isAdmin() ? Response::allow() : Response::denyAsNotFound();
-
-        });
+//        Gate::define('view-admin', function (User $user) {
+//            return $user->isAdmin() ? Response::allow() : Response::denyAsNotFound();
+//
+//        });
     }
 }
