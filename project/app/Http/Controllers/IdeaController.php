@@ -7,6 +7,7 @@ use App\Models\Idea;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use App\Notifications\IdeaPublished;
 
 class IdeaController extends Controller
 {
@@ -25,7 +26,6 @@ class IdeaController extends Controller
      */
     public function create()
     {
-//        Gate::authorize('create', Idea::class);
         return view('ideas.create');
     }
 
@@ -34,10 +34,14 @@ class IdeaController extends Controller
      */
     public function store(IdeaRquest $request)
     {
-        Auth::user()->ideas()->create([
+        $idea = Auth::user()->ideas()->create([
             'description' => request("description"),
             'state' => 'pending',
         ]);
+
+        // notify the user
+        Auth::user()->notify(new IdeaPublished($idea));
+//            ->notify(new App\Notifications\IdeaPublished(App\Models\Idea::latest()->first()));
 
         return redirect('/ideas');
     }
@@ -48,9 +52,6 @@ class IdeaController extends Controller
     public function show(Idea $idea)
     {
         Gate::authorize('update', $idea);
-//        if (Auth::user()->cannot('update', $idea)) {
-//            dd('not authorized');
-//        }
 
         return view('ideas.show', [
             'idea' => $idea
