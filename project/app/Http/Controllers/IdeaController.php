@@ -41,7 +41,6 @@ class IdeaController extends Controller
 
         // notify the user
         Auth::user()->notify(new IdeaPublished($idea));
-//            ->notify(new App\Notifications\IdeaPublished(App\Models\Idea::latest()->first()));
 
         return redirect('/ideas');
     }
